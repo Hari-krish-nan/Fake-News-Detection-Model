@@ -1,23 +1,22 @@
 # Fake News Detector
 
-A machine learning micro-project built in Python that classifies news articles/headlines as real or fake through a clean web frontend.
+A machine learning micro-project built in Python and PyTorch that classifies news articles and headlines as real or fake using a fine-tuned `distilbert-base-uncased` model paired with a Gradio web interface (`Fake_news_detector.ipynb`).
 
 ## Dataset
 - Sourced from [Kaggle — Fake News Detection Datasets](https://www.kaggle.com/datasets/emineyetm/fake-news-detection-datasets) (`Fake.csv` and `True.csv`, covering political and world news articles).
 - Excluded from this repository via `.gitignore` (`*.csv`); download both files locally before training or running evaluation.
 
-## Features
-- Text classification pipeline powered by Python and PyTorch
-- Interactive frontend interface for testing sample headlines and articles
-- Clear modular structure separating preprocessing/model logic from the UI
+## Model & Results
+- Balanced sample of `2,000` rows (`1,000` Fake, `1,000` Real), split `80/20` (`random_state=42`)
+- Tokenizer/Model: `distilbert-base-uncased` (`max_length=128`, `batch_size=16`, `lr=5e-5`, `2` epochs)
+- Test metrics: `0.9975` accuracy, `1.0000` precision, `0.9950` recall, `0.9975` F1
+
+## Scope & Limitations
+- Near-perfect test scores likely reflect dataset/source artifacts (such as Reuters datelines in `True.csv` and sensationalized phrasing in `Fake.csv`) rather than verified real-world generalization.
+- Trained and evaluated on a small balanced subset without a separate validation split.
 
 ## Setup & Usage
-1. Clone the repository and install dependencies (large datasets and trained model weights are excluded via `.gitignore`).
-2. Download `Fake.csv` and `True.csv` from Kaggle and place them in the expected local directory if running training/inference locally.
-3. Launch the application script to open the frontend and test samples.
-
-## Coursework Appendage: Fake News Detector
-
-* **Context:** Academic micro-project built as part of B.Tech Computer Science coursework at Federal Institute of Science and Technology (FISAT).
-* **Scope & Implementation:** Built and evaluated an academic classification workflow for identifying fake news, covering text preprocessing, feature extraction, model training, and prediction evaluation.
-* **Key Takeaways:** Applied machine learning and natural language processing concepts to noisy text data and structured a reproducible micro-project for academic review.
+1. Open `Fake_news_detector.ipynb` (Colab GPU recommended).
+2. Install dependencies:
+   ```bash
+   pip install torch transformers scikit-learn pandas gradio
